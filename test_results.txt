@@ -1,0 +1,23 @@
+test_competing_operators (test_cutover.RecoveryTests.test_competing_operators) ... ok
+test_fail_closed (test_cutover.RecoveryTests.test_fail_closed) ... ok
+test_failback_fences_old_session (test_cutover.RecoveryTests.test_failback_fences_old_session) ... ok
+test_new_data (test_cutover.RecoveryTests.test_new_data) ... ok
+test_post_switch_probe (test_cutover.RecoveryTests.test_post_switch_probe) ... ok
+test_unknown (test_cutover.RecoveryTests.test_unknown) ... ok
+test_changed_watermark_stops_switch (test_race_lab.ReleaseTests.test_changed_watermark_stops_switch) ... ok
+test_old_epoch_cannot_return (test_race_lab.ReleaseTests.test_old_epoch_cannot_return) ... ok
+test_race_restore_and_next_write (test_race_lab.ReleaseTests.test_race_restore_and_next_write) ... ok
+test_switch_first_rejects_all_previous_writers (test_race_lab.ReleaseTests.test_switch_first_rejects_all_previous_writers) ... ok
+test_two_promoters_only_one_wins (test_race_lab.ReleaseTests.test_two_promoters_only_one_wins) ... ok
+test_worker_failure_propagates (test_race_lab.ReleaseTests.test_worker_failure_propagates) ... ok
+test_bad_file (test_restore_journal.RestoreTests.test_bad_file) ... ok
+test_existing_target (test_restore_journal.RestoreTests.test_existing_target) ... ok
+test_gap (test_restore_journal.RestoreTests.test_gap) ... ok
+test_logical_damage (test_restore_journal.RestoreTests.test_logical_damage) ... ok
+test_old_watermark (test_restore_journal.RestoreTests.test_old_watermark) ... ok
+test_reopen_and_write (test_restore_journal.RestoreTests.test_reopen_and_write) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.076s
+
+OK
