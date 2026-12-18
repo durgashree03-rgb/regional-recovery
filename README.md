@@ -27,15 +27,9 @@ flowchart TD
   E --> G[Emit JSON alert and exit 2]
 ```
 
-## Academic origin
+## What happens when writes continue?
 
-**Training provider** · Intellipaat  
-**Course** · Online Session-EPGC Cloud-BC=231111 B_(AWS)  
-**Assignment** · Assignment – EC2 And EFS
-
-The same unit title occurs in other batches. The saved lab evidence documents **EBS** work. I configured an Apache server in N. Virginia, created an AMI, initiated its copy and verified a second web server in Oregon. I attached two 5 GiB volumes, removed one, expanded the other to 10 GiB and recorded a completed snapshot. The original objective was to reproduce a web server and practise block storage operations. A snapshot alone does not establish cross-region data recovery.
-
-Intellipaat separately lists *EPGC in Cloud Computing and DevOps by IHUB Divasampark IIT Roorkee – Project* under *Executive Post Graduate Certification in Cloud Computing and DevOps Evaluation Quiz*. Its evaluation is pending. The lab above is identified by its own session label.
+In [30 local trials](RACE.md), a write changed the data during validation. All 30 initial switches stopped. After the writes finished, fresh validation allowed promotion. Both expired writer tokens were rejected in every trial. See the [writer checks](CUTOVER.md) and [restore procedure](RESTORE.md). The exercise uses SQLite on one machine and cannot establish an AWS recovery time.
 
 ## Independent engineering extension
 
@@ -43,6 +37,10 @@ The Python drill, Terraform policy and [operating plan](OPERATIONS.md) are indep
 
 - [Python](recovery.py) checks a staged copy using SHA-256 and an application marker. The timer covers staging and reading up to assessment. The directories represent two regions on one machine.
 - [Terraform](main.tf) rejects stale, unencrypted or misrouted recovery plans using the built-in terraform_data resource. Run `terraform init -backend=false` then `terraform test` with Terraform 1.7+. All three cases are plan-only. The policy trusts the supplied metadata.
-- [Benchmark](benchmark.py) creates and destroys a fresh fixture each iteration. Run `python benchmark.py`. In one local Python 3.12 run of 100 trials per size, the 1 KiB padding case had median 0.280 ms and p95 0.407 ms. The 1 MiB case had median 2.707 ms and p95 3.220 ms. The p95 is the 95th sorted value. These timings include local setup and cleanup. Network transfer, EBS hydration and DNS propagation are outside the measurement.
+- [Local benchmark](benchmark.py) includes fixture setup and cleanup. It excludes network transfer, EBS hydration and DNS propagation.
 
 **Decision boundary** · A passing check recommends promotion for this single-file exercise. In a real recovery, the incident commander must authorize traffic movement after data reconciliation and dependency checks.
+
+## Training background
+
+In an Intellipaat AWS lab, I configured Apache on EC2 in N. Virginia, copied an AMI to Oregon, verified a second web server and took an EBS snapshot. The local recovery simulation is my independent extension. No live regional failover is claimed.
